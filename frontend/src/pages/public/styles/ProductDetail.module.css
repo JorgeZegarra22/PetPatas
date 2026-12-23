@@ -1,0 +1,91 @@
+.page.page { color:#1c3553; padding-top:14px; max-width:1260px; }
+.page > a { color:#086e6c; text-decoration:none; }
+.page > a:hover { text-decoration:underline; }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:clamp(24px,4vw,56px); align-items:center; margin-top:10px; background:#fff4e7; border-radius:28px; padding:clamp(20px,2.5vw,34px); }
+.gallery,.info { min-width:0; display:grid; gap:14px; }
+.heroImage { position:relative; aspect-ratio:1.1; overflow:hidden; display:grid; place-items:center; border-radius:22px; background:white; color:#087a77; }
+.heroImage img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.heroImage img[src^="https://images.unsplash.com/"] { object-fit:cover; }
+.heroImage > svg { font-size:64px; }
+.sale,.favorite { position:absolute; z-index:1; top:16px; display:flex; align-items:center; justify-content:center; border-radius:26px; }
+.sale { left:16px; gap:6px; background:#ff805d; padding:8px 14px; color:#182f47; font-size:14px; font-weight:750; }
+.favorite { right:16px; width:44px; height:44px; border:1px solid #e0e9e9; color:#137373; background:white; font-size:22px; box-shadow:0 3px 12px #18375316; cursor:pointer; }
+.favorite:hover,.favorite[aria-pressed=true] { color:#c54035; background:#fff2ee; }
+.thumbnails,.meta,.meta span,.meta a,.priceRow,.options,.options span,.stock,.controls,.stepper,.total { display:flex; align-items:center; gap:9px; }
+.thumbnails,.options,.meta,.priceRow,.controls { flex-wrap:wrap; }
+.thumbnails { justify-content:center; }
+.thumbnail { padding:2px; border:2px solid transparent; border-radius:14px; background:white; overflow:hidden; cursor:pointer; }
+.thumbnail[aria-pressed=true] { border-color:#087772; }
+.thumbnail img { width:62px; height:62px; object-fit:contain; border-radius:10px; display:block; }
+.meta { justify-content:space-between; color:#076c6b; font-size:14px; font-weight:650; }
+.meta span svg { font-size:22px; flex:none; }
+.meta a { color:inherit; text-decoration:underline; text-underline-offset:3px; font-size:13px; }
+.info h1 { margin:0; font:700 clamp(31px,3.55vw,50px)/1.06 var(--display-font); letter-spacing:-.04em; color:#193753; }
+.brand { color:#4b5e70; font-size:14px; margin-top:-5px; }
+.priceRow { gap:12px; }
+.priceRow strong { font:700 clamp(27px,2.4vw,36px)/1.2 var(--display-font); color:#076e6b; }
+.priceRow del { font-size:16px; color:#586c7d; }
+.priceRow span { color:#076760; background:#d9f2e7; border-radius:22px; padding:6px 11px; font-size:13px; font-weight:650; }
+.description { color:#42566b; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere; font-size:15px; }
+.variantGroup { border:0; min-width:0; padding:0; }
+.variantGroup legend,.controls label { font-size:14px; font-weight:700; }
+.variantGroup legend { margin-bottom:8px; }
+.options button,.secondary { cursor:pointer; color:inherit; background:white; border:1px solid #d6dfdc; border-radius:14px; padding:10px 16px; min-height:42px; font-size:15px; font-weight:700; }
+.options button { min-width:105px; text-align:left; display:grid; gap:4px; }
+.options span { justify-content:space-between; }
+.options button[aria-pressed=true] { color:#065d5c; border-color:#087772; box-shadow:inset 0 0 0 1px #087772; background:#e0f6ee; }
+.options button:hover { border-color:#087772; }
+.options small { font-size:13px; font-weight:500; }
+.stock { color:#385868; font-size:13px; }
+.stock::before { content:''; width:8px; height:8px; border-radius:50%; background:#087a77; flex:none; }
+.stock[data-empty=true]::before { background:#c24931; }
+.controls { border-top:1px solid #e2dcd3; padding-top:16px; gap:12px; }
+.controls label { order:0; }
+.total { margin-left:auto; order:1; font-size:14px; }
+.total strong { font-size:17px; }
+.stepper { order:2; justify-content:space-between; background:white; overflow:hidden; border:1px solid #d8e3e2; border-radius:28px; gap:0; height:50px; }
+.stepper button { border:none; background:none; color:#076c6b; width:42px; height:100%; display:grid; place-items:center; font-size:18px; cursor:pointer; }
+.stepper button:disabled { opacity:.38; }
+.stepper button:not(:disabled):hover { background:#dff5ef; }
+.stepper input { width:40px; text-align:center; border:none; appearance:textfield; font-size:16px; font-weight:700; color:inherit; }
+.stepper input::-webkit-inner-spin-button { appearance:none; }
+.controls .buy { flex:1; min-height:50px; background:#ff805d; color:#142e47; font-size:15px; border-radius:30px; order:3; }
+.controls .buy:hover:not(:disabled) { background:#193753; color:white; }
+.controls .buy:disabled { background:#e0e6e6; color:#516977; }
+.controls .buy svg { font-size:20px; }
+.controls .secondary { order:4; background:transparent; border:0; color:#a43e28; font-size:14px; }
+.controls:has(.stepper) { display:grid; grid-template-columns:auto 1fr; }
+.controls:has(.stepper) .buy { grid-row:2; grid-column:2; }
+.stepper { grid-row:2; grid-column:1; }
+@media(max-width:960px) {
+  .layout { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:start; }
+  .controls .buy { font-size:14px; padding-inline:8px; }
+  .stepper button { width:36px; }
+}
+@media(max-width:760px) {
+  .layout { grid-template-columns:minmax(0,1fr); padding:14px; gap:20px; }
+  .heroImage { aspect-ratio:1.3; }
+  .page { padding-inline:12px; padding-top:6px; }
+  .info { padding:3px 4px 8px; gap:13px; }
+  .info h1 { font-size:clamp(28px,7.6vw,37px); }
+  .priceRow { gap:8px; }
+  .priceRow span { font-size:12px; }
+  .meta { font-size:13px; }
+  .controls { gap:9px; }
+  .stepper input { width:33px; }
+  .controls .buy { font-size:13px; }
+}
+@media(max-width:390px) {
+  .controls:has(.stepper) .buy { grid-row:3; grid-column:1/-1; }
+  .controls:has(.stepper) .total { grid-row:2; grid-column:2; flex-direction:column; gap:2px; }
+  .controls:has(.stepper) label { grid-column:1/-1; }
+}
+
+@media(min-width:761px) and (max-height:800px) {
+  .page.page { padding-top:5px; }
+  .layout { margin-top:4px; padding:20px; gap:clamp(24px,3vw,44px); }
+  .info { gap:10px; }
+  .info h1 { font-size:clamp(30px,3.2vw,42px); }
+  .controls { padding-top:12px; gap:9px; }
+  .heroImage { aspect-ratio:1.13; }
+}

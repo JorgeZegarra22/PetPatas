@@ -1,0 +1,6 @@
+.pending { padding:clamp(22px,3vw,40px); background:white; border:1px solid #e1ebeb; border-radius:22px; box-shadow:0 5px 22px #19355009; color:#193753; }
+.pending > svg { width:56px; height:56px; padding:12px; background:#ffe8d9; color:#ad4927; border-radius:50%; }
+.pending h3 { font:650 clamp(21px,2vw,26px)/1.25 var(--display-font); margin:14px 0 8px; }
+.pending p { color:#455e71; max-width:52ch; line-height:1.6; font-size:15px; }
+.pending a { display:inline-flex; align-items:center; gap:10px; margin-top:20px; border-radius:28px; padding:13px 20px; text-decoration:none; font-size:14px; font-weight:650; background:#086e6c; color:white; }
+.pending a:hover { background:#193753; }

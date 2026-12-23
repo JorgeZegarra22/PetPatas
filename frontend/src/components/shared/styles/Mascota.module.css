@@ -1,0 +1,36 @@
+.headTilt { transform-origin: 68px 72px; }
+svg[data-alerta="true"] .headTilt { transform: rotate(-5deg); }
+.petSignal { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .headTilt { animation: salute 1.25s ease-in-out; }
+  svg[data-alerta="true"] .headTilt { animation-name: listen; }
+  .petSignal { animation: popSignal 650ms 250ms ease-out backwards; }
+  @media (hover: hover) {
+    .headTilt, .petSignal { transition: rotate 360ms ease-out, translate 300ms ease-out; }
+    svg:hover .headTilt { rotate: 9deg; }
+    svg:hover .petSignal { translate: 0 -2px; }
+  }
+  @keyframes listen {
+    0% { transform: rotate(0); }
+    35%, 52% { transform: rotate(-11deg); }
+    80% { transform: rotate(-3deg); }
+  }
+  @keyframes salute {
+    30%, 70% { transform: translateY(-5px); }
+    50% { transform: translateY(1px); }
+  }
+  @keyframes popSignal {
+    from { transform: scale(.4); opacity: 0; }
+    55% { transform: scale(1.12); opacity: 1; }
+  }
+}
+
+svg[data-curiosa="true"] .headTilt { transform:rotate(-7deg); }
+@media(prefers-reduced-motion:no-preference) {
+  svg[data-curiosa="true"] .headTilt { animation-name:listen; }
+  .gaze { animation:look 2.4s ease-in-out; }
+  @keyframes look {
+    0%,25% { transform:translate(-3px,1px); }
+    48%,78% { transform:translate(0,-1px); }
+  }
+}

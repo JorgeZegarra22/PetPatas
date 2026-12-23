@@ -1,0 +1,69 @@
+.page {
+  max-width: 960px;
+  padding: clamp(1rem, 4vw, 2.75rem);
+  color: #212529;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-bottom: 1.3rem;
+}
+
+.header h1 { margin: 0; color: #005f73; }
+.header a { color: #005f73; }
+
+.selection, .actions label {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  font-weight: 630;
+}
+
+.selection select, .actions input, .actions button {
+  min-height: 44px;
+  padding: .55rem .75rem;
+  font: inherit;
+  border: 1px solid #bacbd0;
+  border-radius: 8px;
+}
+
+.selection select, .actions input { max-width: 100%; background: white; color: #212529; }
+.selection { margin-block-end: 1rem; }
+
+.card {
+  margin-block: 1rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid #dce6e9;
+  border-radius: 12px;
+  background: white;
+}
+
+.card h2 { margin: 0 0 .35rem; color: #005f73; }
+.card p { margin: .5rem 0; }
+.controls { margin-block: 1rem; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  margin-block: .75rem;
+}
+
+.actions .primary { border-color: #005f73; background: #005f73; color: white; font-weight: 660; }
+.actions .secondary { background: #f5f9fa; color: #005f73; font-weight: 640; }
+.actions button:disabled { opacity: .55; }
+
+.simulator {
+  padding: .65rem .8rem;
+  border-radius: 8px;
+  background: #f4f8fa;
+}
+
+.simulator summary { cursor: pointer; color: #005f73; font-weight: 650; }
+.status { min-height: 1.4em; color: #435963; }
+.error { color: #a23029; }

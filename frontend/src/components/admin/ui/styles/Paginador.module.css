@@ -1,0 +1,27 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.75rem;
+  margin-block-start: 0.75rem;
+  color: var(--text-color);
+  font-size: 0.875rem;
+}
+
+.pagination button {
+  min-block-size: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid #c5d8d5;
+  border-radius: var(--radius-sm);
+  background: white;
+  color: var(--primary-color);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  color: var(--muted-color);
+  background: var(--background-color);
+  cursor: default;
+}

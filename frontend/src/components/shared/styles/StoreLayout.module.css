@@ -1,0 +1,15 @@
+.shell {
+  display: flex;
+  min-block-size: 100dvh;
+  flex-direction: column;
+}
+
+.loading {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-block-size: 12rem;
+  padding: 1rem;
+  color: var(--muted-color);
+  font-weight: 650;
+}

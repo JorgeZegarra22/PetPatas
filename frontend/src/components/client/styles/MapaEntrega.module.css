@@ -1,0 +1,25 @@
+.section {
+  margin-block: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #dce6e9;
+  border-radius: 12px;
+  background: #f8fafb;
+}
+
+.section h4 {
+  margin: 0 0 .35rem;
+  color: var(--primary-color, #005f73);
+}
+
+.status {
+  margin: 0 0 .55rem;
+  color: #47565d;
+  font-size: .9rem;
+}
+
+.map {
+  height: clamp(220px, 45vw, 350px);
+  border-radius: 8px;
+  isolation: isolate;
+  z-index: 0;
+}

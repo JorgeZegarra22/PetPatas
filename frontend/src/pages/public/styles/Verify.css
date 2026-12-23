@@ -1,0 +1,51 @@
+
+
+.verify-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+  }
+  
+  .verify-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+  }
+  
+  .codigo-inputs {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .codigo-box {
+    width: 2.5rem;
+    height: 2.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+  }
+  
+  .verify-form button {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: var(--secondary-color); /* Indigo-600 */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+  }
+  
+  .verify-form button:hover {
+    background-color: var(--primary-color); /* Indigo-700 */
+  }
+  
+  .verify-form button:disabled {
+    background-color: #a5b4fc; /* Indigo-300 */
+    cursor: not-allowed;
+  }

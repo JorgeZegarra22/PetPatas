@@ -1,0 +1,107 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 0.75rem + 0.4vw, 1.25rem);
+  flex: 1;
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem;
+  background: linear-gradient(180deg, #f4f4f4, white 92%);
+  text-align: center;
+}
+
+.image {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 50rem;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  margin-block-end: 0.25rem;
+  /* Soften the transition from the photo's studio backdrop to the page. */
+  mask-image:
+    linear-gradient(to right, transparent, black 9% 91%, transparent),
+    linear-gradient(to bottom, transparent, black 12% 88%, transparent);
+  mask-composite: intersect;
+}
+
+.message {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.title {
+  max-inline-size: 28ch;
+  color: var(--primary-color);
+  font-size: clamp(1.75rem, 1.35rem + 1.8vw, 3.125rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.subtitle {
+  max-inline-size: 40ch;
+  color: #405463;
+  font-size: clamp(1rem, 0.9rem + 0.45vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.actions,
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.action,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding-inline: 1.5rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.action {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.action:hover {
+  background-color: #036580;
+}
+
+.secondaryAction {
+  border: 1px solid currentColor;
+  color: var(--primary-color);
+}
+
+.secondaryAction:hover {
+  background-color: #eef6f8;
+}
+
+.quickLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quickLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 0.5rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}

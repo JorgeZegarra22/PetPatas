@@ -1,0 +1,36 @@
+.opinions { scroll-margin-top:140px; margin-top:clamp(30px,4vw,54px); }
+.opinions h2 { font:650 clamp(24px,3vw,36px)/1.2 var(--display-font); letter-spacing:-.025em; color:#193753; display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+.opinions h2 svg { stroke:#e86445; fill:#ffdfd0; font-size:.88em; }
+.reviews { display:grid; grid-template-columns:minmax(240px,.8fr) 1.45fr; gap:24px; align-items:start; }
+.summary { padding:32px clamp(20px,3vw,40px); text-align:center; border-radius:22px; background:#dff6ef; }
+.summary h3 { font:650 24px/1.2 var(--display-font); letter-spacing:-.02em; margin:16px 0 10px; }
+.summary p { line-height:1.55; font-size:15px; color:#3b5967; text-wrap:pretty; }
+.pet { width:min(70%,170px); }
+.summary strong { display:block; font:700 46px/1.2 var(--display-font); }
+.summary small { font-size:19px; }
+.stars { display:inline-flex; gap:4px; color:#8b9baa; }
+.stars svg[data-active=true],.summary div svg { fill:#ffbc36; color:#ca8006; }
+.summary .stars { font-size:24px; margin:8px 0; }
+.summary div { display:flex; align-items:center; gap:8px; font-size:14px; margin-top:9px; }
+.summary progress { flex:1; min-width:0; width:0; height:9px; accent-color:#047975; }
+.feedback { display:grid; min-width:0; gap:16px; }
+.review,.login { border:1px solid #dfeae9; padding:22px; background:white; border-radius:20px; }
+.review header { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.review header > :is(img, span:first-child) { width:44px; height:44px; object-fit:cover; border-radius:50%; color:#106763; background:#e0f6ed; display:grid; place-items:center; font-weight:700; }
+.review time { display:block; font-size:13px; color:#5b7182; margin-top:4px; }
+.review .stars { margin-left:auto; }
+.review p { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; margin-top:16px; }
+.review button,.login,.notice { font-weight:650; color:#086c69; }
+.notice { margin-bottom:16px; }
+.review button { display:flex; gap:8px; align-items:center; background:none; border:none; margin-top:14px; cursor:pointer; }
+@media(max-width:720px) {
+  .reviews { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .summary { padding:20px; }
+  .pet { width:95px; }
+  .summary h3 { margin-top:8px; font-size:21px; }
+  .summary p { font-size:14px; }
+  .review { padding:16px; }
+}
+
+.reviews[data-solo=true] { grid-template-columns:1fr; }
+.reviews[data-solo=true] .feedback { display:none; }

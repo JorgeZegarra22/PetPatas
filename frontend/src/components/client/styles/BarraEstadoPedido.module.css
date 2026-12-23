@@ -1,0 +1,45 @@
+.timeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 0;
+  margin-block: 1.5rem;
+  list-style: none;
+}
+
+.paso {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .45rem;
+  padding-inline: .2rem;
+  text-align: center;
+  color: #47565d;
+  font-size: clamp(.73rem, 2.5vw, .9rem);
+}
+
+.paso + .paso::before {
+  content: '';
+  position: absolute;
+  inset: .9rem 50% auto auto;
+  width: 100%;
+  border-block-start: 2px solid #d6e1e5;
+}
+
+.paso[data-alcanzado='true']::before { border-color: #005f73; }
+
+.punto {
+  display: grid;
+  place-items: center;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  z-index: 1;
+  border: 1px solid #c4d1d7;
+  border-radius: 50%;
+  background: #f4f8fa;
+  font-weight: 700;
+}
+
+.paso[data-alcanzado='true'] .punto { background: #005f73; color: white; border-color: #005f73; }
+.paso[aria-current='step'] { color: #005f73; font-weight: 750; }

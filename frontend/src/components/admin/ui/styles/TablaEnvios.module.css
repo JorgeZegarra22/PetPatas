@@ -1,0 +1,109 @@
+.wrapper {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin-block-start: 0.875rem;
+  border: 1px solid #dbe8e6;
+  border-radius: var(--radius-sm);
+}
+
+.table {
+  inline-size: 100%;
+  min-inline-size: 40rem;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.table > thead th {
+  background: #eaf3f2;
+  color: var(--store-ink);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.table > thead th,
+.table > tbody > tr > :is(th, td) {
+  padding: 0.65rem 0.8rem;
+  border-block-end: 1px solid #e5edeb;
+  text-align: start;
+}
+
+.table > tbody > tr > th {
+  color: var(--store-ink);
+  font-weight: 750;
+}
+
+.customer {
+  min-inline-size: 11rem;
+  overflow-wrap: anywhere;
+}
+
+.customer strong, .customer span { display: block; }
+
+.customer span {
+  margin-block-start: 0.2rem;
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+}
+
+.total {
+  color: var(--store-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.paid, .pending {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.paid { background: #dcefed; color: #134c45; }
+.pending { background: #fff0ce; color: #6a3e04; }
+
+.detailsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.65rem;
+  border: 1px solid #c5d8d5;
+  border-radius: var(--radius-sm);
+  background: white;
+  color: var(--primary-color);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.detailsButton:hover,
+.detailsButton[aria-expanded='true'] { background: #e3f1ee; }
+
+.detailsButton[aria-expanded='true'] svg { rotate: 180deg; }
+
+.active { background: #f2f8f7; }
+.detailsRow { background: #f2f8f7; }
+.detailsRow[hidden] { display: none; }
+
+.lines {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.lines caption {
+  padding-block: 0.35rem 0.5rem;
+  color: var(--store-ink);
+  font-weight: 750;
+  text-align: start;
+}
+
+.lines :is(th, td) {
+  padding: 0.5rem 0.625rem;
+  border-block-start: 1px solid #dce8e6;
+  text-align: start;
+}
+
+.lines tbody th { font-weight: 600; }

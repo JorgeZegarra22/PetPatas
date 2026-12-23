@@ -1,0 +1,151 @@
+/* EditarPerfil.module.css */
+
+.contenedor {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 3rem;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+}
+
+.titulo {
+  text-align: center;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  font-size: 2.5rem;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.avatarContainer {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #ddd;
+  flex-shrink: 0;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editIcon {
+  position: absolute;
+  top: 50%;
+  right: -50px;
+  transform: translateY(-50%);
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 0 8px var(--primary-color);
+  animation: pulse 2s infinite;
+  transition: background-color 0.3s;
+  z-index: 10;
+}
+
+.nombre {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #222;
+  font-weight: 600;
+}
+
+.inputNombre {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.labelImagen {
+  display: block;
+  margin-bottom: 1rem;
+  color: #555;
+  font-weight: bold;
+}
+
+.inputImagen {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.boton {
+  flex: 1;
+  padding: 0.75rem;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.cancelar {
+  background-color: #ccc;
+  color: #333;
+}
+
+.cancelar:hover {
+  background-color: #bbb;
+}
+
+.guardar {
+  background-color: var(--secondary-color);
+}
+
+.guardar:hover {
+  background-color: var(--primary-color);
+}
+
+.editarBtn {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.editarBtn:hover {
+  background-color: var(--secondary-color);
+}

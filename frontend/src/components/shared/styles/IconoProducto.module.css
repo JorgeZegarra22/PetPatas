@@ -1,0 +1,12 @@
+.icono {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  background: #fff;
+  color: #005f73;
+  vertical-align: middle;
+}
+.icono svg { width: 23px; height: 23px; }

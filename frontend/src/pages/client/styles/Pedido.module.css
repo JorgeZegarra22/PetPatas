@@ -1,0 +1,237 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+
+
+}
+
+.titulo {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  text-align: center;
+  color: black;
+  letter-spacing: 1.2px;
+  color: var(--primary-color, #005f73);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+  justify-content: center;
+}
+
+.input {
+  padding: 10px 14px;
+  border: 1.5px solid #94a3b8; /* gris azuloso */
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+  min-width: 180px;
+}
+
+.input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 8px #2563ebaa;
+}
+
+.boton {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 8px rgb(37 99 235 / 0.4);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton:hover {
+  background-color: var(--secondary-color);
+  box-shadow: 0 6px 14px rgb(30 64 175 / 0.6);
+}
+
+.mensaje {
+  text-align: center;
+  font-size: 18px;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+.listaPedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pedidoCard {
+  border: 1px solid #e2e8f0; /* gris claro */
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 6px 12px rgb(0 0 0 / 0.06);
+  background-color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filtros label {
+  display: grid;
+  gap: .3rem;
+  font-weight: 600;
+}
+
+.filtros button { align-self: end; }
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+}
+
+.pedidoCard .cancelado {
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #9e2924;
+  margin-block: 1rem;
+  font-weight: 600;
+}
+
+.tracking strong { overflow-wrap: anywhere; }
+
+.productos summary {
+  color: var(--primary-color, #005f73);
+  cursor: pointer;
+  font-weight: 650;
+  margin-block-end: .75rem;
+}
+
+.pedidoHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 8px;
+}
+
+.codigo {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--primary-color, #005f73);
+  letter-spacing: 0.5px;
+}
+
+.fecha {
+  font-size: 14px;
+  color: #52616e;
+  align-self: center;
+}
+
+.pedidoCard p {
+  font-size: 15px;
+  color: #334155;
+  margin: 6px 0;
+}
+
+.pedidoCard strong {
+  color: #0f172a;
+}
+
+.productos {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.subtitulo {
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-size: 17px;
+  color: #1e293b;
+}
+
+.listaProductos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.productoItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #475569;
+  border-radius: 6px;
+  padding: 8px;
+  background-color: #f1f5f9;
+  transition: background-color 0.3s ease;
+}
+
+.productoItem:hover {
+  background-color: #e0e7ff;
+}
+
+.botonDescarga {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.botonDescarga:hover {
+  background-color: var(--secondary-color);
+}
+
+.productoItem img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.productoItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.productoItem:hover {
+  transform: translateY(-2px);
+  background-color: #eef2ff;
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.08);
+}
+
+.productoItem img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.productoItem span {
+  font-size: 15px;
+  color: #1e293b;
+  font-weight: 500;
+}

@@ -1,0 +1,36 @@
+.back,.brand,.info,.info span,.hours,.action,.action span { display:flex; align-items:center; gap:9px; }
+.back { width:fit-content; color:#086f70; font-size:14px; font-weight:650; text-decoration:none; padding:22px 0; }
+.back:hover { text-decoration:underline; }
+.hero { display:grid; grid-template-columns:1.25fr 1fr; background:#fff3e6; border-radius:28px; overflow:hidden; }
+.copy { padding:clamp(25px,4vw,56px); align-self:center; }
+.brand { font-weight:700; color:#077674; font-size:15px; }
+.brand svg { font-size:24px; }
+.copy h1 { font:700 clamp(32px,4vw,58px)/1.06 var(--display-font); color:#193753; letter-spacing:-.04em; margin:16px 0; text-wrap:balance; overflow-wrap:anywhere; }
+.copy p { font-size:clamp(15px,1.25vw,18px); line-height:1.55; color:#44596b; max-width:47ch; }
+.info { margin:20px 0 12px; gap:18px; flex-wrap:wrap; }
+.info strong { font:bold 28px/1.2 var(--display-font); color:#076b6a; }
+.info span,.hours { font-size:15px; font-weight:550; }
+.info span { border-left:1px solid #d4cabd; padding-left:18px; }
+.hours svg,.info svg { flex:none; color:#087a77; font-size:18px; }
+.action { width:fit-content; margin-top:24px; background:#ff805e; color:#142e47; border-radius:32px; padding:14px 22px; font-size:15px; font-weight:700; text-decoration:none; }
+.action:hover { background:#ff967c; }
+.action svg { font-size:19px; }
+.action span { border-left:1px solid #82391966; padding-left:10px; }
+.action span svg { fill:currentColor; font-size:15px; }
+.picture { position:relative; display:grid; place-items:center; background:#c9ebe4; border-radius:45% 0 0 45% / 60% 0 0 60%; color:#13736e; font-size:70px; }
+.picture img { position:absolute; width:100%; height:100%; inset:0; object-fit:cover; border-radius:inherit; }
+.picture svg:last-child { position:absolute; top:7%; left:3%; width:clamp(46px,5vw,76px); transform:rotate(-14deg); }
+.comparison { padding:20px 0; color:#086f70; font-weight:650; }
+.comparison summary { cursor:pointer; }
+.comparison div { display:flex; gap:15px; margin-top:12px; }
+.comparison figure { flex:1; }
+.comparison img { width:100%; height:240px; object-fit:contain; }
+@media(max-width:720px){
+  .hero { grid-template-columns:1fr; }
+  .picture { grid-row:1; height:clamp(200px,60vw,300px); border-radius:0; }
+  .picture svg:last-child { left:5%; }
+  .copy { padding:22px; }
+  .copy h1 { font-size:clamp(27px,7.2vw,38px); }
+  .action { justify-content:center; width:100%; padding-inline:8px; }
+  .hours { font-size:14px; }
+}

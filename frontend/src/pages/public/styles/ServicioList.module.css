@@ -1,0 +1,6 @@
+.page { padding-bottom:clamp(32px,6vw,86px); }
+.page h1 { display:flex; align-items:center; gap:12px; margin:0 0 24px; font:700 clamp(26px,3vw,44px)/1.2 var(--display-font); color:var(--navy); }
+.page h1 svg { color:#ec6848; fill:#ffe2ce; }
+.page nav { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.page button { background:var(--teal); color:white; padding:10px 16px; border:0; border-radius:30px; cursor:pointer; }
+.page button:disabled { opacity:.5; cursor:default; }

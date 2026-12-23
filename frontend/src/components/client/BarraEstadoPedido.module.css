@@ -1,0 +1,103 @@
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 0 10px;
+  user-select: none;
+}
+
+.etapa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.circulo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #ccc;
+  background-color: #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  transition: background-color 0.3s, border-color 0.3s;
+  font-weight: bold;
+  font-size: 20px;
+  color: transparent;
+}
+
+.completado.circulo {
+  border-color: #4caf50;
+  background-color: #4caf50;
+  color: white;
+  box-shadow: 0 0 10px #4caf50aa;
+}
+
+.actual.circulo {
+  border-color: #2196f3;
+  background-color: #2196f3;
+  color: white;
+  box-shadow: 0 0 10px #2196f3aa;
+}
+
+.pendiente.circulo {
+  border-color: #ccc;
+  background-color: #fff;
+  color: transparent;
+  box-shadow: none;
+}
+
+.check {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.linea {
+  position: absolute;
+  top: 16px; /* mitad del circulo */
+  left: 50%;
+  height: 4px;
+  width: 100%;
+  background-color: #ccc;
+  z-index: 1;
+  transform: translateX(50%);
+  border-radius: 2px;
+  transition: background-color 0.3s;
+}
+
+.lineaActiva {
+  background-color: #4caf50;
+  box-shadow: 0 0 6px #4caf50aa;
+}
+
+.label {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #888;
+  text-align: center;
+  max-width: 90px;
+  white-space: normal;
+  line-height: 1.2;
+  transition: color 0.3s, font-weight 0.3s;
+}
+
+.completado.label {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.actual.label {
+  color: #2196f3;
+  font-weight: 600;
+}
+
+.pendiente.label {
+  color: #888;
+  font-weight: 400;
+}

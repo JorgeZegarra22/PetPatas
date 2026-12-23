@@ -1,0 +1,33 @@
+.card {
+  display: grid;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: #e3f0ef;
+  color: var(--primary-color);
+}
+
+.media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.media svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.title {
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

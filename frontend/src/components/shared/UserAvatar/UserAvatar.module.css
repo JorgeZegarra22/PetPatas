@@ -1,0 +1,26 @@
+.account { position:relative; }
+.account .trigger,.menu a,.menu strong,.exit button { display:flex; align-items:center; gap:12px; }
+.account .trigger { gap:8px; font:inherit; border-radius:24px; }
+.trigger :is(img,span) { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#d8f3eb; color:#086866; font-weight:750; object-fit:cover; }
+.trigger b { font-weight:600; white-space:nowrap; }
+.account .trigger svg { width:16px; height:16px; }
+.trigger[aria-expanded=true] svg { transform:rotate(180deg); }
+.menu { position:absolute; right:0; top:calc(100% + 12px); z-index:10; width:min(268px,80vw); max-height:calc(100dvh - 94px); overflow:auto; background:white; border:1px solid #dce9e7; padding:8px; box-shadow:0 14px 40px #18354e25; border-radius:20px; }
+.menu strong { padding:15px 13px; margin-bottom:6px; border-radius:13px; background:#e7f7f2; overflow-wrap:anywhere; font-size:15px; }
+.account .menu svg { flex:none; color:#067472; width:19px; height:19px; }
+.account .menu a,.account .exit button { padding:12px 14px; min-height:44px; border-radius:12px; font:550 14px/1.3 Inter,sans-serif; width:100%; }
+.account .menu a:hover,.account .menu a:focus-visible { background:#eff8f6; color:#066562; }
+.exit { padding-top:7px; border-top:1px solid #e0e9e9; margin-top:5px; }
+.account .exit button,.account .exit svg { color:#ad3d28; }
+.account .exit button { background:#fff1eb; }
+.account .exit button:hover { background:#ffded1; }
+@media(max-width:1024px) { .trigger b { display:none; } }
+@media(max-width:520px) {
+  .account .trigger svg { display:none; }
+  .trigger :is(img,span) { width:32px; height:32px; }
+  .menu { right:-36px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .menu { animation:openAccount 160ms ease-out; }
+  @keyframes openAccount { from { opacity:0; transform:translateY(-5px); } }
+}

@@ -1,0 +1,32 @@
+.services { --navy:#1c3553; --teal:#087a77; width:min(92%,81rem); margin:clamp(2rem,3.5vw,3rem) auto 0; }
+.title,.title h2,.title a,.bottom,.bottom span,.meta,.meta small { display:flex; align-items:center; gap:8px; }
+.title,.bottom { justify-content:space-between; }
+.title { margin-bottom:1rem; flex-wrap:wrap; }
+.title h2 { font:650 clamp(24px,2.45vw,36px)/1.2 var(--display-font); letter-spacing:-.025em; color:var(--navy); }
+.title h2 svg { color:#ec6848; fill:#ffe2ce; font-size:.9em; }
+.services a { text-decoration:none; }
+.title a,.bottom span { color:var(--teal); font-size:15px; font-weight:700; }
+.title a:hover,.card:hover .bottom span { text-decoration:underline; text-underline-offset:4px; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,26px); }
+.card,.loading { display:flex; flex-direction:column; background:white; border-radius:22px; overflow:hidden; box-shadow:0 4px 20px #16385510,0 0 0 1px #e3eceb; color:var(--navy); }
+.loading { height:300px; background:#edf4f4; }
+.photo { aspect-ratio:2.15; display:grid; place-items:center; overflow:hidden; background:#def2ed; font-size:42px; }
+.photo img { width:100%; height:100%; object-fit:cover; }
+.info { padding:0 clamp(16px,1.7vw,24px) 18px; display:flex; flex:1; flex-direction:column; }
+.meta { justify-content:space-between; height:38px; }
+.meta span { position:relative; display:grid; place-items:center; border:4px solid white; border-radius:50%; width:54px; height:54px; margin-top:-30px; font-size:23px; }
+.meta small { color:#486275; font-size:13px; gap:5px; }
+.card h3 { font:700 clamp(17px,1.45vw,21px)/1.25 var(--body-font,Inter,sans-serif); letter-spacing:-.025em; margin:6px 0; color:var(--navy); }
+.card p { color:#54677a; font-size:14px; line-height:1.5; margin:0 0 18px; }
+.bottom { margin-top:auto; border-top:1px solid #e4eeee; padding-top:15px; flex-wrap:wrap; }
+.bottom strong { font-size:18px; }
+.bottom span { margin-left:auto; font-size:14px; }
+@media(prefers-reduced-motion:no-preference) {
+  .photo img { transition:transform .35s ease; }
+  .card:hover img { transform:scale(1.045); }
+}
+@media(max-width:760px) {
+  .grid { grid-template-columns:1fr; }
+  .title h2 { font-size:clamp(18px,5vw,24px); gap:6px; }
+  .title a { font-size:13px; gap:4px; }
+}

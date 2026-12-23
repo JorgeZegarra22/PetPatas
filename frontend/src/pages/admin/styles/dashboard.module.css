@@ -1,0 +1,51 @@
+.adminLayout {
+  flex: 1;
+  display: flex;
+  width: min(100%, 1480px);
+  margin-inline: auto;
+}
+.adminContent { flex: 1; min-width: 0; }
+.rail {
+  flex: 0 0 clamp(220px, 18vw, 254px);
+  background: white;
+  border-right: 1px solid #e3eaed;
+}
+.rail > nav {
+  position: sticky;
+  top: 90px;
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c5d8da transparent;
+}
+.toggleButton, .bar, .bar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--primary-color);
+  background: white;
+  border: 0;
+  font: 650 15px var(--primary-font);
+}
+.toggleButton, .bar button { cursor: pointer; padding: 0 14px; }
+.toggleButton { width: 100%; border-bottom: 1px solid #dde8e8; }
+.toggleButton svg, .bar svg { width: 20px; height: 20px; }
+.bar { justify-content: space-between; padding: 8px 4px 8px 24px; border-bottom: 1px solid #dde8e8; }
+.drawer {
+  margin: 0;
+  border: 0;
+  width: min(310px, 88vw);
+  height: 100dvh;
+  max-height: none;
+  overscroll-behavior: contain;
+  border-radius: 0 18px 18px 0;
+}
+.drawer::backdrop { background: #0c263e70; }
+body:has(.drawer[open]) { overflow: hidden; }
+@media (max-width: 768px) {
+  .adminLayout { display: block; }
+}
+
+.panel { padding: clamp(16px, 3vw, 40px); min-width: 0; }
