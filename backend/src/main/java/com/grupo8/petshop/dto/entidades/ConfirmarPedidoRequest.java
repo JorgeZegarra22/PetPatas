@@ -10,7 +10,9 @@ public record ConfirmarPedidoRequest(
         @NotEmpty @Size(max = 100) List<@NotNull @Valid Item> carrito,
         @NotNull ModoEntrega modoEntrega,
         @Size(max = 255) String direccionEnvio,
-        @PositiveOrZero int puntosUtilizados
+        @PositiveOrZero int puntosUtilizados,
+        @Size(max=32) String codigoCupon,
+        @Positive Long totalEsperadoCentimos
 ) {
     public record Item(@NotNull @Positive Long varianteId, @Positive int cantidad) {}
 }

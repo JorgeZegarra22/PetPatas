@@ -149,3 +149,11 @@
 .editarBtn:hover {
   background-color: var(--secondary-color);
 }
+
+@media (max-width: 640px) {
+  .contenedor { margin: 1rem auto; padding: 1rem; min-width: 0; overflow-wrap: anywhere; }
+  .fila { flex-direction: column; text-align: center; }
+  .fila > div { max-width: 100%; min-width: 0; }
+  .avatarContainer { width: 110px; height: 110px; }
+  .botones { flex-wrap: wrap; }
+}

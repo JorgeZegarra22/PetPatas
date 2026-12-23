@@ -22,7 +22,7 @@ export async function crearCheckout(solicitud, clave) {
   } catch (error) {
     const mensajes = {
       400: 'Revisa el total, los puntos y los datos de entrega.',
-      409: 'La sesión se cerró o cambió la disponibilidad. Revisa tu carrito antes de reintentar.',
+      409: error.message,
       502: 'Stripe no pudo iniciar el pago. Vuelve a intentarlo.',
       503: 'Los pagos con Stripe aún no están configurados.',
     };

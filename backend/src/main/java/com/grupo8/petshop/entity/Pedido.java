@@ -105,4 +105,8 @@ public class Pedido {
 
     @Column(nullable = false)
     private int puntosUtilizados = 0;
+    @Column(length = 32)
+    private String codigoCupon;
+    private Long descuentoCupon;
+    private Long descuentoPuntos;
 }

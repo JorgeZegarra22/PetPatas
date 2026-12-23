@@ -27,6 +27,9 @@ public class PedidoHistorialDTO {
     private boolean repartidorAsignado;
     private ProgresoEntrega progresoEntrega;
     private int puntosUtilizados;
+    private String codigoCupon;
+    private Long descuentoCupon;
+    private Long descuentoPuntos;
     private List<DetalleProductoDTO> productos;
 
     @Data

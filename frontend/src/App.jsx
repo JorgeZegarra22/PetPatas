@@ -30,6 +30,7 @@ const TallasPage = lazy(() => import('./pages/admin/TallasPage'));
 const PesosPage = lazy(() => import('./pages/admin/PesosPage'));
 const ColoresPage = lazy(() => import('./pages/admin/ColoresPage'));
 const ServiciosPage = lazy(() => import('./pages/admin/ServiciosPage'));
+const Cupones = lazy(() => import('./pages/admin/Cupones'));
 const PedidosPage = lazy(() => import('./pages/admin/PedidosPage'));
 const UsuariosPage = lazy(() => import('./pages/admin/UsuariosPage'));
 const VariantesPage = lazy(() => import('./pages/admin/VariantesPage'));
@@ -67,6 +68,7 @@ function App() {
                     <Route path="delivery" element={<DeliveryPage />} />
                   </Route>
                   <Route element={<AdminRoute />}>
+                    <Route path="cupones" element={<Cupones />} />
                     <Route path="productos" element={<ProductosPage />} />
                     <Route path="variantes" element={<VariantesPage />} />
                     <Route path="categorias" element={<CategoriasPage />} />

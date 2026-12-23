@@ -13,10 +13,6 @@ import java.util.Optional;
 
 @Repository
 public interface IUsuarioRepository extends JpaRepository<Usuario, Long> {
-    @org.springframework.data.jpa.repository.Modifying
-    @org.springframework.data.jpa.repository.Query("update Usuario u set u.puntos = u.puntos + :puntos where u.usuarioId = :id")
-    int sumarPuntos(@org.springframework.data.repository.query.Param("id") Long id,
-                    @org.springframework.data.repository.query.Param("puntos") int puntos);
     Optional<Usuario> findByCorreo(String correo);
     boolean existsByCorreo(String correo);
     boolean existsByRol(Rol rol);

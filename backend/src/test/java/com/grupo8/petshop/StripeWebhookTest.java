@@ -20,13 +20,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class StripeWebhookTest {
+    private final PetPuntos puntos = mock(PetPuntos.class);
     private final IPedidoRepository pedidos = mock(IPedidoRepository.class);
     private final IDetallePedidoRepository detalles = mock(IDetallePedidoRepository.class);
     private final ILoteRepository lotes = mock(ILoteRepository.class);
-    private final IUsuarioRepository usuarios = mock(IUsuarioRepository.class);
     private final NotificacionService avisos = mock(NotificacionService.class);
     private final StripeWebhook webhook = new StripeWebhook(pedidos, detalles, mock(IHistorialInteraccionRepository.class),
-            lotes, usuarios, avisos, new ObjectMapper());
+            lotes, puntos, avisos, new ObjectMapper());
     private final String firma = "whsec_" + UUID.randomUUID();
     private final Pedido pedido = Pedido.builder().pedidoId(8L).usuario(Usuario.builder().usuarioId(1L).build())
             .estadoPago(EstadoPago.PENDIENTE).estadoPedido(EstadoPedido.PENDIENTE).claveConfirmacion("clave")
@@ -85,7 +85,7 @@ class StripeWebhookTest {
         enviar("expired", "unpaid", 1500);
         enviar("expired", "unpaid", 1500);
         assertEquals(EstadoPedido.CANCELADO, pedido.getEstadoPedido());
-        verify(usuarios).sumarPuntos(1L, 2);
+        verify(puntos).liberar(pedido);
         verify(lotes).devolverReserva(3L, 4);
     }
 }

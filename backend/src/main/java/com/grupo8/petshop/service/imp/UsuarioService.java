@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -27,6 +28,8 @@ import org.springframework.security.core.Authentication;
 @Service
 public class UsuarioService implements IUsuarioService {
     private final IUsuarioRepository usuarioRepository;
+    @Autowired
+    private PetPuntos petPuntos;
     @Autowired
     private PasswordEncoder passwordEncoder;
     @Autowired
@@ -237,8 +240,8 @@ public class UsuarioService implements IUsuarioService {
     }
 
     @Override
+    @Transactional
     public int usuarioPuntos(){
-        Usuario usuarioAutenticado = getUsuarioAutenticado();
-        return usuarioAutenticado.getPuntos();
+        return petPuntos.actualizar(petPuntos.titular());
     }
 }

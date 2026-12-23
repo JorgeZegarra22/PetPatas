@@ -12,6 +12,7 @@ import com.grupo8.petshop.service.ICalificacionServicioService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -28,11 +29,12 @@ public class CalificacionServicioService implements ICalificacionServicioService
     @Autowired
     private IServicioRepository servicioRepository;
 
+    @Autowired
+    private PetPuntos petPuntos;
+
+    @Transactional
     public void registrarCalificacion(CalificacionServicioRequestDTO dto) {
-
-
-        Usuario usuario = usuarioRepository.findById(dto.getUsuarioId())
-                .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
+        Usuario usuario = petPuntos.titular();
 
         Servicio servicio = servicioRepository.findById(dto.getServicioId())
                 .orElseThrow(() -> new EntityNotFoundException("Servicio no encontrado"));
@@ -48,8 +50,7 @@ public class CalificacionServicioService implements ICalificacionServicioService
         calificacion.setCalificacion(dto.getCalificacion());
         calificacion.setFechaRegistro(LocalDateTime.now());
 
-        usuario.setPuntos(usuario.getPuntos()+5);
-        usuarioRepository.save(usuario);
+        petPuntos.ganar(usuario.getUsuarioId(), null, "Reseña de servicio", 5);
         repository.save(calificacion);
     }
 

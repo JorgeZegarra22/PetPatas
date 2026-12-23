@@ -90,7 +90,9 @@ export default function Pedido() {
                 {pedido.estadoPedido !== 'PAGADO' && (
                   <p>{pedido.estadoPago === 'PENDIENTE' ? 'Pendiente de pago en Stripe' : ESTADOS_PEDIDO[pedido.estadoPedido]}</p>
                 )}
-                {pedido.puntosUtilizados > 0 && <p>{pedido.puntosUtilizados} puntos utilizados</p>}
+                {pedido.codigoCupon && <p>Cupón {pedido.codigoCupon} · −{formatearPrecio(pedido.descuentoCupon / 100)}</p>}
+                {pedido.puntosUtilizados > 0 && <p>{pedido.puntosUtilizados} {pedido.puntosUtilizados === 1 ? 'PetPunto' : 'PetPuntos'}
+                  {pedido.descuentoPuntos != null && ' · −' + formatearPrecio(pedido.descuentoPuntos / 100)}</p>}
               </div>
             </div>
 

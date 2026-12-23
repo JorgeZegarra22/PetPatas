@@ -40,7 +40,32 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class ConfirmacionPedidoService {
-    private static final BigDecimal VALOR_PUNTO = new BigDecimal("0.50");
+    private final PetPuntos petPuntos;
+    private final Cupones cupones;
+
+    @Transactional
+    public Cupones.Oferta cotizar(ConfirmarPedidoRequest solicitud) {
+        Usuario usuario = petPuntos.titular();
+        BigDecimal subtotal = BigDecimal.ZERO;
+        for (var item : solicitud.carrito()) {
+            var variante = varianteActiva(item.varianteId());
+            subtotal = subtotal.add(importe(variante.getPrecioOferta()).multiply(BigDecimal.valueOf(item.cantidad())));
+        }
+        return cupones.calcular(solicitud.codigoCupon(), centimos(subtotal), solicitud.puntosUtilizados(),
+                petPuntos.actualizar(usuario), false);
+    }
+
+    private Variante varianteActiva(Long id) {
+        return variantes.findById(id)
+                .filter(v -> !v.isDeleted() && !v.getProducto().isDeleted())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT, "Variante no disponible"));
+    }
+
+    private long centimos(BigDecimal monto) {
+        if (monto.compareTo(new BigDecimal("999999.99")) > 0)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Importe fuera de rango");
+        return monto.movePointRight(2).longValueExact();
+    }
 
     private final IUsuarioRepository usuarios;
     private final IVarianteRepository variantes;
@@ -67,7 +92,7 @@ public class ConfirmacionPedidoService {
 
         String direccion = direccionPara(solicitud);
         int puntos = solicitud.puntosUtilizados();
-        if (puntos > usuario.getPuntos()) {
+        if (puntos > petPuntos.actualizar(usuario)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Saldo de puntos insuficiente");
         }
 
@@ -82,9 +107,7 @@ public class ConfirmacionPedidoService {
         BigDecimal subtotal = BigDecimal.ZERO;
         for (var entrada : cantidades.entrySet()) {
             Long varianteId = entrada.getKey();
-            Variante variante = variantes.findById(varianteId)
-                    .filter(actual -> !actual.isDeleted() && !actual.getProducto().isDeleted())
-                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT, "Variante no disponible"));
+            Variante variante = varianteActiva(varianteId);
             var disponibles = lotes.bloquearDisponibles(varianteId, ahora.toLocalDate());
             long solicitada = entrada.getValue();
             if (solicitada > Integer.MAX_VALUE || disponibles.stream().mapToLong(Lote::getStock).sum() < solicitada) {
@@ -105,16 +128,13 @@ public class ConfirmacionPedidoService {
             descontar(disponibles, cantidad, reservas);
         }
 
-        BigDecimal descuento = VALOR_PUNTO.multiply(BigDecimal.valueOf(puntos));
-        if (descuento.compareTo(subtotal) > 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El descuento supera el subtotal");
-        }
-        BigDecimal total = subtotal.subtract(descuento);
-        if (total.signum() <= 0 || total.compareTo(new BigDecimal("999999.99")) > 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El total debe admitir el pago en línea");
-        }
-        long centimos = total.movePointRight(2).longValueExact();
-        var sesion = stripe.crear(usuario.getUsuarioId() + "-" + clave, lineas, descuento.movePointRight(2).longValueExact());
+        var oferta = cupones.calcular(solicitud.codigoCupon(), centimos(subtotal), puntos, usuario.getPuntos(), true);
+        long centimos = oferta.totalCentimos();
+        if (solicitud.totalEsperadoCentimos() != null && solicitud.totalEsperadoCentimos() != centimos)
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cambió el total. Revisa el pedido.");
+        BigDecimal total = BigDecimal.valueOf(centimos, 2);
+        var sesion = stripe.crear(usuario.getUsuarioId() + "-" + clave, lineas,
+                oferta.cuponCentimos() + oferta.puntosCentimos());
         if (!Long.valueOf(centimos).equals(sesion.getAmountTotal()) || sesion.getUrl() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Sesión de Stripe inconsistente");
         }
@@ -134,6 +154,9 @@ public class ConfirmacionPedidoService {
                 .modoEntrega(solicitud.modoEntrega())
                 .estadoPedido(EstadoPedido.PENDIENTE)
                 .progresoEntrega(ProgresoEntrega.EN_ESPERA)
+                .codigoCupon(oferta.codigo())
+                .descuentoCupon(oferta.cuponCentimos())
+                .descuentoPuntos(oferta.puntosCentimos())
                 .puntosUtilizados(puntos)
                 .build());
 
@@ -141,7 +164,7 @@ public class ConfirmacionPedidoService {
             linea.setPedido(pedido);
         }
         detalles.saveAll(lineas);
-        usuario.setPuntos(usuario.getPuntos() - puntos);
+        petPuntos.reservar(pedido);
         return respuesta(pedido);
     }
 

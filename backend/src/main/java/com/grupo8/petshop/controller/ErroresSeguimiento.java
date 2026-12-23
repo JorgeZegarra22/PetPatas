@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
-@RestControllerAdvice(assignableTypes = {SeguimientoPedidoController.class, PedidoController.class})
+@RestControllerAdvice(assignableTypes = {SeguimientoPedidoController.class, PedidoController.class, RecompensasController.class, ConfirmacionPedidoController.class})
 public class ErroresSeguimiento {
     @ExceptionHandler(ResponseStatusException.class)
     public ProblemDetail responder(ResponseStatusException error) {

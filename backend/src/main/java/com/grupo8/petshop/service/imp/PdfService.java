@@ -67,6 +67,14 @@ public class PdfService {
             infoPedido.addCell(crearCelda("Cliente:", subTituloFont, BaseColor.WHITE, secondaryColor, Element.ALIGN_LEFT));
             infoPedido.addCell(crearCelda(pedido.getUsuario().getNombre(), normalFont, BaseColor.BLACK, BaseColor.WHITE, Element.ALIGN_LEFT));
 
+            if (pedido.getCodigoCupon() != null) {
+                infoPedido.addCell(crearCelda("Cupón " + pedido.getCodigoCupon(), subTituloFont, BaseColor.WHITE, secondaryColor, Element.ALIGN_LEFT));
+                infoPedido.addCell(crearCelda("- S/ " + java.math.BigDecimal.valueOf(pedido.getDescuentoCupon(), 2), normalFont, BaseColor.BLACK, BaseColor.WHITE, Element.ALIGN_LEFT));
+            }
+            if (pedido.getPuntosUtilizados() > 0 && pedido.getDescuentoPuntos() != null) {
+                infoPedido.addCell(crearCelda("PetPuntos (" + pedido.getPuntosUtilizados() + ")", subTituloFont, BaseColor.WHITE, secondaryColor, Element.ALIGN_LEFT));
+                infoPedido.addCell(crearCelda("- S/ " + java.math.BigDecimal.valueOf(pedido.getDescuentoPuntos(), 2), normalFont, BaseColor.BLACK, BaseColor.WHITE, Element.ALIGN_LEFT));
+            }
             infoPedido.addCell(crearCelda("Total:", subTituloFont, BaseColor.WHITE, secondaryColor, Element.ALIGN_LEFT));
             infoPedido.addCell(crearCelda("S/ " + pedido.getMontoTotal(), normalFont, BaseColor.BLACK, BaseColor.WHITE, Element.ALIGN_LEFT));
 

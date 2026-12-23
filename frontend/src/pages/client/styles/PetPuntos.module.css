@@ -1,0 +1,7 @@
+.wallet { text-align:left; background:#e9f7f4; color:#173653; padding:1.25rem; margin-block:1rem; border-radius:16px; }
+.wallet h3 { display:flex; align-items:center; gap:.5rem; color:#006862; font-size:1rem; margin:0 0 .5rem; }
+.wallet strong { font-size:1.3rem; }
+.wallet p { font-size:.88rem; line-height:1.5; margin:.6rem 0; }
+.wallet summary { cursor:pointer; color:#006862; font-weight:650; }
+.wallet div { display:flex; gap:1rem; justify-content:space-between; padding-block:.65rem; border-bottom:1px solid #c5e2df; }
+.wallet small { display:block; color:#455e72; }

@@ -61,6 +61,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/ws/seguimiento").permitAll()
                         .requestMatchers(HttpMethod.PUT, "/pedido/*/estado", "/pedido/*/ubicacion").hasAnyRole("ADMIN", "VENDEDOR")
                         .requestMatchers(HttpMethod.GET, "/pedido/*/ubicacion").hasAnyRole("ADMIN", "VENDEDOR", "CLIENTE")
+                        .requestMatchers("/api/cupones", "/api/cupones/**").hasRole("ADMIN")
+                        .requestMatchers("/api/payments/cotizar", "/api/petpuntos").hasRole("CLIENTE")
                         .requestMatchers(HttpMethod.POST, "/api/payments/webhook").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/payments/create-checkout-session").hasRole("CLIENTE")
                         .requestMatchers(HttpMethod.GET, "/api/payments/sessions/*").hasRole("CLIENTE")

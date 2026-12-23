@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
+import PetPuntos from './PetPuntos';
 import axios from "axios";
 import { toast } from "react-toastify";
 import styles from "./styles/EditarPerfil.module.css";
 
 export default function EditarPerfil() {
-  const { nombre, imagenPerfil, login } = useAuth();
+  const { nombre, imagenPerfil, login, role, userId } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [nuevoNombre, setNuevoNombre] = useState(nombre);
   const [nuevaImagen, setNuevaImagen] = useState(imagenPerfil || "");
@@ -13,7 +14,7 @@ export default function EditarPerfil() {
   const [tempImagen, setTempImagen] = useState(imagenPerfil || "");
 
   const [correo, setCorreo] = useState("");
-const [puntos, setPuntos] = useState(0);
+
 
 useEffect(() => {
   const fetchPerfil = async () => {
@@ -27,7 +28,7 @@ useEffect(() => {
         },
       });
       setCorreo(res.data.correo);
-      setPuntos(res.data.puntos);
+
     } catch (error) {
       console.error("Error al obtener perfil:", error);
     }
@@ -110,7 +111,7 @@ useEffect(() => {
             <>
               <h3 className={styles.nombre}>{nuevoNombre}</h3>
               <p className={styles.infoTexto}><strong>Correo:</strong> {correo}</p>
-              <p className={styles.infoTexto}><strong>Puntos:</strong> {puntos}</p>
+
               <button onClick={handleEditClick} className={styles.editarBtn}>
                 Editar
               </button>
@@ -139,6 +140,7 @@ useEffect(() => {
         </label>
       )}
 
+      {!isEditing && role === 'CLIENTE' && <PetPuntos userId={userId} />}
       <div className={styles.botones}>
   {isEditing && (
     <>

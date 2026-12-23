@@ -29,7 +29,7 @@ public class StripeWebhook {
     private final IDetallePedidoRepository detalles;
     private final IHistorialInteraccionRepository historial;
     private final ILoteRepository lotes;
-    private final IUsuarioRepository usuarios;
+    private final PetPuntos petPuntos;
     private final NotificacionService avisos;
     private final ObjectMapper mapper;
 
@@ -69,7 +69,7 @@ public class StripeWebhook {
 
         if (tipo.endsWith(".expired") || tipo.endsWith(".async_payment_failed")) {
             if (!"unpaid".equals(session.path("payment_status").asText())) return;
-            usuarios.sumarPuntos(usuarioId, pedido.getPuntosUtilizados());
+            petPuntos.liberar(pedido);
             new TreeMap<>(pedido.getReservas()).forEach((lote, cantidad) -> {
                 if (lotes.devolverReserva(lote, cantidad) != 1) throw new IllegalStateException("Lote perdido");
             });

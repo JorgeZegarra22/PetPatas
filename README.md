@@ -34,6 +34,28 @@ Pedido #4 · S/ 39,90 · Tarjeta de prueba terminada en 4242.
 
 ![Ventas por categoría y pedidos por estado](docs/capturas/panel.png)
 
+## PetPuntos y cupones
+
+Cada S/ 10 pagados suman 1 PetPunto al entregar el pedido. Cada punto vale S/ 0,10 y vence a los 12 meses. Se puede usar desde un punto y combinarlo con un cupón hasta descontar el 30 %.
+
+En el pedido #6, el cupón descontó S/ 3,99 y un punto descontó S/ 0,10. El total pasó de S/ 39,90 a **S/ 35,81**.
+
+| Cupones del administrador | Canje antes de pagar |
+| --- | --- |
+| ![Límite de usos, compra mínima y vencimiento](docs/capturas/cupones.png) | ![Cupón y canje de un PetPunto](docs/capturas/canje.png) |
+| **Stripe Checkout** | **Pago confirmado** |
+| ![Pago de prueba por S/ 35,81](docs/capturas/stripe-puntos.png) | ![Confirmación del pedido 6](docs/capturas/confirmacion-puntos.png) |
+
+### Pedido entregado y saldo
+
+El cliente tenía 4 puntos, usó 1 y ganó 3 al retirar el pedido. Saldo final de **6 PetPuntos**. El pedido #5 venció sin pagarse y el punto reservado volvió al saldo.
+
+![Descuentos del pedido entregado](docs/capturas/pedido-puntos.png)
+
+![Historial de canje, devolución y puntos ganados](docs/capturas/petpuntos.png)
+
+Para actualizar una base de MariaDB existente, ejecuta [006-petpuntos.sql](backend/database/006-petpuntos.sql) después de crear las tablas de la tienda y antes de aceptar pedidos.
+
 ## Arquitectura
 
 ```mermaid

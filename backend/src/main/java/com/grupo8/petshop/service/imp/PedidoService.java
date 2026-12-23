@@ -35,6 +35,8 @@ import java.util.stream.Collectors;
 @Service
 public class PedidoService implements IPedidoService {
     private final IPedidoRepository pedidoRepository;
+    @Autowired
+    private PetPuntos petPuntos;
 
     @Autowired
     private IUsuarioRepository usuarioRepository;
@@ -132,8 +134,9 @@ public class PedidoService implements IPedidoService {
             case EN_PREPARACION -> "Tu pedido se está preparando.";
             case EN_CAMINO -> "Tu pedido ya está en camino.";
             case ENTREGADO -> {
-                int puntos = (int) pedido.getMontoTotal() / 10;
-                usuarioRepository.sumarPuntos(pedido.getUsuario().getUsuarioId(), puntos);
+                int puntos = pedido.getImporteCentimos() == null ? (int) pedido.getMontoTotal() / 10
+                        : (int)(pedido.getImporteCentimos() / 1000);
+                petPuntos.ganar(pedido.getUsuario().getUsuarioId(), pedido.getPedidoId(), "Compra entregada", puntos);
                 yield "Tu pedido fue entregado. Ganaste " + puntos + " puntos.";
             }
             case CANCELADO -> "Tu pedido fue cancelado. Contáctanos si necesitas más información.";
@@ -225,6 +228,9 @@ public class PedidoService implements IPedidoService {
                 .tiempoEstimadoEntrega(pedido.getTiempoEstimadoEntrega())
                 .progresoEntrega(pedido.getProgresoEntrega())
                 .puntosUtilizados(pedido.getPuntosUtilizados())
+                .codigoCupon(pedido.getCodigoCupon())
+                .descuentoCupon(pedido.getDescuentoCupon())
+                .descuentoPuntos(pedido.getDescuentoPuntos())
                 .productos(convertirDetalles(detalles))
                 .build();
     }

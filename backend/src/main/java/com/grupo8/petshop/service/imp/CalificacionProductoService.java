@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -29,10 +30,12 @@ public class CalificacionProductoService {
     private final IUsuarioRepository usuarioRepository;
     private final IProductoRepository productoRepository;
 
+    private final PetPuntos petPuntos;
+
+    @Transactional
     public CalificacionProductoDTO registrarCalificacion(CalificacionProductoDTO dto) {
         // Verificar que el usuario existe
-        Usuario usuario = usuarioRepository.findById(dto.getUsuarioId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+        Usuario usuario = petPuntos.titular();
 
         // Verificar que el producto existe
         Producto producto = productoRepository.findById(dto.getProductoId())
@@ -60,8 +63,7 @@ public class CalificacionProductoService {
         calificacion.setFecha(LocalDateTime.now());
 
         CalificacionProducto saved = calificacionRepository.save(calificacion);
-        usuario.setPuntos(usuario.getPuntos()+5);
-        usuarioRepository.save(usuario);
+        petPuntos.ganar(usuario.getUsuarioId(), null, "Reseña de producto", 5);
         return convertToDTO(saved);
     }
 

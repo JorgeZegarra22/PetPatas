@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
-  LuBadgeCheck, LuBike, LuBone, LuCat, LuChevronDown, LuClipboardList, LuDog,
+  LuTicketPercent, LuBadgeCheck, LuBike, LuBone, LuCat, LuChevronDown, LuClipboardList, LuDog,
   LuLayoutDashboard, LuListTree, LuPackageCheck, LuPalette, LuPawPrint, LuReceiptText,
   LuRuler, LuScissors, LuShoppingCart, LuSlidersHorizontal, LuTag, LuTags,
   LuTruck, LuUsers, LuWeight,
@@ -13,6 +13,7 @@ const secciones = [
   { titulo: 'Gestión', enlaces: [
     { ruta: '', nombre: 'Panel', icono: LuLayoutDashboard },
     { ruta: 'pedidos', nombre: 'Pedidos', icono: LuClipboardList, ventas: true },
+    { ruta: 'cupones', nombre: 'Cupones', icono: LuTicketPercent },
     { ruta: 'usuarios', nombre: 'Usuarios', icono: LuUsers, ventas: true },
   ] },
   { titulo: 'Logística', enlaces: [
