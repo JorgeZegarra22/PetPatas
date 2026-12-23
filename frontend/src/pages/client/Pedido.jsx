@@ -1,3 +1,4 @@
+import { FiCheckCircle } from 'react-icons/fi';
 import IconoProducto from '../../components/shared/IconoProducto';
 import { lazy, Suspense, useCallback, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -80,7 +81,15 @@ export default function Pedido() {
               </div>
               <div>
                 <strong>{formatearPrecio(pedido.montoTotal)}</strong>
-                <p>{pedido.estadoPago === 'PENDIENTE' ? 'Pendiente de pago en Stripe' : ESTADOS_PEDIDO[pedido.estadoPedido]}</p>
+                {pedido.estadoPago === 'PAGADO' && (
+                  <p className={styles.pagado}>
+                    <FiCheckCircle aria-hidden="true" />
+                    {pedido.metodoPago === 'STRIPE' ? 'Pagado con Stripe' : 'Pagado'}
+                  </p>
+                )}
+                {pedido.estadoPedido !== 'PAGADO' && (
+                  <p>{pedido.estadoPago === 'PENDIENTE' ? 'Pendiente de pago en Stripe' : ESTADOS_PEDIDO[pedido.estadoPedido]}</p>
+                )}
                 {pedido.puntosUtilizados > 0 && <p>{pedido.puntosUtilizados} puntos utilizados</p>}
               </div>
             </div>

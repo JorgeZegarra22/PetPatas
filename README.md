@@ -16,9 +16,23 @@ Base de datos · MariaDB
 
 ## Pago con Stripe
 
-Stripe confirmó el pago de S/ 39,90 con la tarjeta de prueba terminada en 4242.
+Pedido #4 · S/ 39,90 · Tarjeta de prueba terminada en 4242.
 
-![Pago con tarjeta en Stripe Checkout](docs/capturas/stripe.png)
+| Stripe Checkout | Confirmación en la tienda |
+| --- | --- |
+| ![Pago con tarjeta](docs/capturas/stripe.png) | ![Pago confirmado](docs/capturas/pago-confirmado.png) |
+
+### Cliente · Mis pedidos
+
+![Pedido PED-4 pagado con Stripe](docs/capturas/pedido-cliente.png)
+
+### Administrador · Gestión de pedidos
+
+![Pedido número 4 con pago confirmado](docs/capturas/pedido-admin.png)
+
+### Panel de ventas
+
+![Ventas por categoría y pedidos por estado](docs/capturas/panel.png)
 
 ## Arquitectura
 
@@ -30,4 +44,3 @@ flowchart LR
     D -->|Webhook| B
     B -->|WebSocket| A
 ```
-

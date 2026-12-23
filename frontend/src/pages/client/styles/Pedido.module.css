@@ -94,6 +94,19 @@
   gap: .75rem 1.5rem;
 }
 
+.pedidoCard .pagado {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  padding: .35rem .7rem;
+  border-radius: 1rem;
+  background: #e2f7ef;
+  color: #11664c;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
 .pedidoCard .cancelado {
   padding: .75rem 1rem;
   border-radius: 8px;
